@@ -1,0 +1,22 @@
+{
+  "name": "lms-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "clean-port": "powershell -Command \"$ErrorActionPreference='SilentlyContinue'; $p = Get-NetTCPConnection -LocalPort 4000 -State Listen | Select-Object -ExpandProperty OwningProcess; if ($p) { $p | ForEach-Object { Stop-Process -Id $_ -Force } }; exit 0\"",
+    "dev": "npm run clean-port && node src/index.js",
+    "start": "npm run clean-port && node src/index.js",
+    "seed": "node scripts/seed.js",
+    "migrate:mongodb": "node scripts/migrate-mysql-to-mongo.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "lms-monorepo": "file:..",
+    "mongoose": "^8.5.0",
+    "mysql2": "^3.11.0"
+  }
+}

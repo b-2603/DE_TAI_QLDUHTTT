@@ -1,0 +1,11 @@
+{
+  "name": "lms-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c green,cyan \"npm.cmd run dev --prefix server\" \"npm.cmd run dev --prefix client\"",
+    "install:all": "npm.cmd install --prefix server && npm.cmd install --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
